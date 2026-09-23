@@ -10,7 +10,7 @@ function ResumeButton({ className = '', compact = false }) {
         className={`button button-muted ${className}`}
         type="button"
         disabled
-        title="Add public/resume.pdf and set resume.available to true in src/data/profile.js"
+        title="Resume file is not available yet"
       >
         <FileIcon />
         {label}

@@ -35,7 +35,7 @@ function About() {
               <span>Professional photo placeholder</span>
             </div>
           ) : (
-            <img src={profile.profileImage} alt={`${profile.name} professional portrait`} loading="lazy" />
+            <img src={profile.profileImage} alt="Syafi Aiman" loading="lazy" />
           )}
           <div>
             <h3>{profile.name}</h3>
