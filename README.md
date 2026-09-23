@@ -1,0 +1,168 @@
+# Syafi Aiman Portfolio
+
+A personal developer portfolio for Syafi Aiman, a Computer and Information Security undergraduate at Sejong University. The site is built for internship applications in software engineering, cybersecurity, AI, machine learning, IT, and related technology roles.
+
+## Tech Stack
+
+- React
+- Vite
+- JavaScript
+- HTML
+- CSS
+
+## Installation
+
+```bash
+npm install
+```
+
+## Running Locally
+
+```bash
+npm run dev
+```
+
+Vite will print a local URL, usually `http://localhost:5173/`.
+
+## Building
+
+```bash
+npm run build
+```
+
+The production build is generated in `dist/`.
+
+## Deployment
+
+This project is ready to deploy to Vercel later.
+
+1. Push the repository to GitHub.
+2. Import the repository in Vercel.
+3. Use the default Vite settings:
+   - Build command: `npm run build`
+   - Output directory: `dist`
+
+## Project Structure
+
+```text
+src/
+  components/
+  data/
+    education.js
+    experience.js
+    languages.js
+    profile.js
+    projects.js
+    skills.js
+  sections/
+  styles/
+public/
+  favicon.svg
+```
+
+## Updating Portfolio Information
+
+Most content is stored in `src/data/`.
+
+- Update name, email, LinkedIn, GitHub, resume path, graduation date, and profile image in `src/data/profile.js`.
+- Update skills in `src/data/skills.js`.
+- Add, remove, or edit projects in `src/data/projects.js`.
+- Update work experience in `src/data/experience.js`.
+- Update education and coursework in `src/data/education.js`.
+- Update languages in `src/data/languages.js`.
+
+## Adding a Project
+
+Open `src/data/projects.js` and add a new object to the `projects` array.
+
+Required fields:
+
+- `id`
+- `title`
+- `subtitle`
+- `description`
+- `status`
+- `technologies`
+- `githubUrl`
+
+Optional fields such as `liveDemoUrl`, `screenshots`, `problem`, `solution`, `challenges`, and `learned` are hidden from the public UI when left empty.
+
+## Removing a Project
+
+Open `src/data/projects.js` and remove the project object from the `projects` array.
+
+## Replacing Project Screenshots
+
+Place screenshot files in:
+
+```text
+public/images/projects/
+```
+
+Then update the project entry in `src/data/projects.js`.
+
+Example:
+
+```js
+screenshot: '/images/projects/bounce-main.png',
+screenshots: [
+  {
+    src: '/images/projects/bounce-main.png',
+    alt: 'Bounce itinerary screen',
+    label: 'Main Bounce screenshot',
+  },
+],
+```
+
+## Replacing the Resume
+
+Place the resume at:
+
+```text
+public/resume.pdf
+```
+
+Then open `src/data/profile.js` and set:
+
+```js
+resume: {
+  path: '/resume.pdf',
+  available: true,
+},
+```
+
+## Updating LinkedIn
+
+Open `src/data/profile.js` and replace:
+
+```js
+linkedin: 'YOUR_LINKEDIN_URL',
+```
+
+with your full LinkedIn profile URL.
+
+## Updating Email
+
+Open `src/data/profile.js` and update:
+
+```js
+email: 'syafiaiman66@gmail.com',
+```
+
+## Changing the Profile Picture
+
+Place the image in:
+
+```text
+public/images/
+```
+
+Then update `src/data/profile.js`.
+
+Example:
+
+```js
+profileImage: '/images/profile.jpg',
+```
+
+Until a real image is added, the site displays a professional photo placeholder.
