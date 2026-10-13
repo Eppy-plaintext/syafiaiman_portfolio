@@ -36,6 +36,14 @@ export function MailIcon() {
   );
 }
 
+export function CheckIcon() {
+  return (
+    <svg {...iconProps} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d="m5 12 4 4L19 6" />
+    </svg>
+  );
+}
+
 export function ExternalIcon() {
   return (
     <svg {...iconProps} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">

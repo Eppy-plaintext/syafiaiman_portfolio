@@ -1,5 +1,6 @@
 import IconLink from '../components/IconLink.jsx';
-import { GitHubIcon, LinkedInIcon, MailIcon } from '../components/Icons.jsx';
+import { GitHubIcon, LinkedInIcon } from '../components/Icons.jsx';
+import EmailCopyButton from '../components/EmailCopyButton.jsx';
 import ResumeButton from '../components/ResumeButton.jsx';
 import { profile } from '../data/profile.js';
 
@@ -20,15 +21,12 @@ function Contact() {
         </div>
 
         <div className="contact-actions">
-          <a className="button button-primary" href={`mailto:${profile.email}`}>
-            <MailIcon />
-            Email Me
-          </a>
+          <EmailCopyButton variant="button" />
           <ResumeButton />
         </div>
 
         <div className="contact-links">
-          <a href={`mailto:${profile.email}`}>{profile.email}</a>
+          <EmailCopyButton variant="text" />
           {linkedinReady ? (
             <a href={profile.linkedin} target="_blank" rel="noreferrer">
               LinkedIn
@@ -48,9 +46,7 @@ function Contact() {
           <IconLink href={profile.linkedin} label="LinkedIn">
             <LinkedInIcon />
           </IconLink>
-          <IconLink href={`mailto:${profile.email}`} label="Email">
-            <MailIcon />
-          </IconLink>
+          <EmailCopyButton />
         </div>
       </div>
     </section>

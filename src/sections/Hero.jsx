@@ -1,5 +1,6 @@
 import { profile } from '../data/profile.js';
-import { ArrowIcon, GitHubIcon, LinkedInIcon, MailIcon, ShieldIcon } from '../components/Icons.jsx';
+import { ArrowIcon, GitHubIcon, LinkedInIcon, ShieldIcon } from '../components/Icons.jsx';
+import EmailCopyButton from '../components/EmailCopyButton.jsx';
 import IconLink from '../components/IconLink.jsx';
 import ResumeButton from '../components/ResumeButton.jsx';
 
@@ -8,7 +9,7 @@ function Hero() {
     <section className="hero section" id="top">
       <div className="hero-content">
         <p className="eyebrow">{profile.location}</p>
-        <h1>Hi, I'm Syafi.</h1>
+        <h1>Hi, I'm {profile.name}.</h1>
         <h2>{profile.title}</h2>
         <p>
           I'm a Malaysian student studying Computer and Information Security at Sejong University in
@@ -31,9 +32,7 @@ function Hero() {
           <IconLink href={profile.linkedin} label="LinkedIn">
             <LinkedInIcon />
           </IconLink>
-          <IconLink href={`mailto:${profile.email}`} label="Email">
-            <MailIcon />
-          </IconLink>
+          <EmailCopyButton />
         </div>
       </div>
 

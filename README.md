@@ -116,20 +116,22 @@ screenshots: [
 
 ## Replacing the Resume
 
-Place the resume at:
+Place the resume in `public/resume/`. The current file is:
 
 ```text
-public/resume.pdf
+public/resume/Syafi Aiman Bin Syahrul Nizam-Resume.pdf
 ```
 
 Then open `src/data/profile.js` and set:
 
 ```js
 resume: {
-  path: '/resume.pdf',
+  path: '/resume/Syafi Aiman Bin Syahrul Nizam-Resume.pdf',
   available: true,
 },
 ```
+
+When replacing the resume, keep the same filename to avoid changing the link. If you use a new filename, update `resume.path` to match it. Then run `npm run build` and preview the resume download before deploying.
 
 ## Updating LinkedIn
 

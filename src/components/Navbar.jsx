@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { profile } from '../data/profile.js';
-import { CloseIcon, GitHubIcon, LinkedInIcon, MailIcon, MenuIcon } from './Icons.jsx';
+import { CloseIcon, GitHubIcon, LinkedInIcon, MenuIcon } from './Icons.jsx';
+import EmailCopyButton from './EmailCopyButton.jsx';
 import IconLink from './IconLink.jsx';
 import ResumeButton from './ResumeButton.jsx';
 import ThemeToggle from './ThemeToggle.jsx';
@@ -76,9 +77,7 @@ function Navbar({ theme, onToggleTheme }) {
               <IconLink href={profile.linkedin} label="LinkedIn">
                 <LinkedInIcon />
               </IconLink>
-              <IconLink href={`mailto:${profile.email}`} label="Email">
-                <MailIcon />
-              </IconLink>
+              <EmailCopyButton />
               <ThemeToggle theme={theme} onToggleTheme={onToggleTheme} />
             </div>
           </div>
