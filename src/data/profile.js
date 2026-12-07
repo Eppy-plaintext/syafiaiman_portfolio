@@ -13,7 +13,7 @@ export const profile = {
   github: 'https://github.com/Eppy-plaintext',
   githubUsername: 'Eppy-plaintext',
   resume: {
-    path: '/resume/Syafi Aiman Bin Syahrul Nizam-Resume.pdf',
+    path: '/resume/Syafi Aiman Bin Syahrul Nizam - Resume.pdf',
     available: true,
   },
   profileImage,

@@ -2,6 +2,7 @@ import bounceAiGenerationImage from '../assets/projects/bounce/bounce-ai-generat
 import bounceHomeImage from '../assets/projects/bounce/bounce-home.png';
 import bounceItineraryImage from '../assets/projects/bounce/bounce-itinerary.png';
 import bouncePlannerImage from '../assets/projects/bounce/bounce-planner.png';
+import cindysenseCoverImage from '../assets/projects/cindysense/cindysense-cover.jpg';
 import jetCleanVsNoisyImage from '../assets/projects/jet-engine/clean-vs-noisy-prediction.png';
 import jetHealthIndexImage from '../assets/projects/jet-engine/health-index-prediction.png';
 import jetSensorCorrelationImage from '../assets/projects/jet-engine/sensor-correlation-heatmap.png';
@@ -218,6 +219,23 @@ export const projects = [
         'Correlating security events into an end-to-end incident narrative',
       ],
     },
+  },
+  {
+    id: 'cindysense',
+    title: 'CindySense – IoT Workout Monitoring and Personal Training System',
+    status: 'oneM2M IoT Hackathon',
+    description:
+      'CindySense is a webcam-based workout tracking system for the 20-minute Cindy workout: 5 pull-ups, 10 push-ups, and 15 squats per round. It uses OpenCV and MediaPipe to detect repetitions, with a FastAPI backend and dashboard for live workout monitoring. The system integrates with TinyIoT using oneM2M over HTTP, with resources for workout data, access controls, resource discovery, and subscription notifications. CindyPT uses workout summaries to support training plans and recommendations.',
+    technologies: ['Python', 'OpenCV', 'MediaPipe', 'FastAPI', 'React', 'TinyIoT', 'oneM2M', 'HTTP'],
+    technologyLimit: 8,
+    screenshot: cindysenseCoverImage,
+    screenshotAlt: 'CindySense logo beside an illustration of a pull-up',
+    screenshotFit: 'contain',
+    externalLink: {
+      href: 'https://www.hackster.io/Eppy-plaintext/cindysense-2026-onem2m-international-hackathon-693519',
+      label: 'Read the Hackster project',
+    },
+    showDetails: false,
   },
   {
     id: 'bounce',

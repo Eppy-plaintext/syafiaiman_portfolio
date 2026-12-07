@@ -79,13 +79,13 @@ Required fields:
 
 - `id`
 - `title`
-- `subtitle`
 - `description`
 - `status`
 - `technologies`
-- `githubUrl`
 
-Optional fields such as `liveDemoUrl`, `screenshots`, `problem`, `solution`, `challenges`, and `learned` are hidden from the public UI when left empty.
+Set `externalLink` with an `href` and a `label` for a project write-up. Set `showDetails` to `false` if the card only needs external links. Use `technologyLimit` to override the number of technologies shown on the card.
+
+Optional fields such as `subtitle`, `githubUrl`, `liveDemoUrl`, `screenshots`, `problem`, `solution`, `challenges`, and `learned` are hidden from the public UI when left empty.
 
 ## Removing a Project
 
@@ -119,14 +119,14 @@ screenshots: [
 Place the resume in `public/resume/`. The current file is:
 
 ```text
-public/resume/Syafi Aiman Bin Syahrul Nizam-Resume.pdf
+public/resume/Syafi Aiman Bin Syahrul Nizam - Resume.pdf
 ```
 
 Then open `src/data/profile.js` and set:
 
 ```js
 resume: {
-  path: '/resume/Syafi Aiman Bin Syahrul Nizam-Resume.pdf',
+  path: '/resume/Syafi Aiman Bin Syahrul Nizam - Resume.pdf',
   available: true,
 },
 ```
