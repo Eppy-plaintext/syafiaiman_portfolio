@@ -32,6 +32,20 @@ npm run build
 
 The production build is generated in `dist/`.
 
+Preview that build locally:
+
+```bash
+npm run preview -- --host 127.0.0.1 --port 4173
+```
+
+Open `http://127.0.0.1:4173/`. In Windows PowerShell, use `npm.cmd` if execution policy blocks `npm.ps1`.
+
+## Visual Design
+
+The editorial design uses self-hosted Syne headings and IBM Plex Sans body text, numbered sections, teal accents, and light and dark palettes. Shared tokens live in `src/styles/main.css`; the presentation rules live in `src/styles/editorial.css`. Font licenses and source URLs are in `public/fonts/`.
+
+Project cards, the profile photo, and zoomable dialog thumbnails use responsive WebP display copies. The image viewer and its full-size links use the original screenshots and diagrams. No originals are modified or cropped. To regenerate display copies after replacing a source image, install Pillow and run `python scripts/prepare-image-previews.py`. Add `--report sizes.json` to record original and display file sizes. This is an asset preparation step; Python is not required to build or run the site.
+
 ## Deployment
 
 This project is ready to deploy to Vercel later.

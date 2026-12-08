@@ -1,10 +1,20 @@
 import { useEffect, useRef } from 'react';
-import { CloseIcon, ExternalIcon, GitHubIcon } from './Icons.jsx';
+import { CloseIcon, GitHubIcon } from './Icons.jsx';
 import BounceProjectDetails from './BounceProjectDetails.jsx';
+import CindySenseProjectDetails from './CindySenseProjectDetails.jsx';
 import JetEngineProjectDetails from './JetEngineProjectDetails.jsx';
+import ProjectExternalLink from './ProjectExternalLink.jsx';
 import ProjectImage from './ProjectImage.jsx';
 import SecurityProjectDetails from './SecurityProjectDetails.jsx';
 import WildfireProjectDetails from './WildfireProjectDetails.jsx';
+
+const projectDetails = {
+  'security-incident-automation': SecurityProjectDetails,
+  bounce: BounceProjectDetails,
+  'jet-engine-health': JetEngineProjectDetails,
+  'wildfire-detection': WildfireProjectDetails,
+  cindysense: CindySenseProjectDetails,
+};
 
 const hasContent = (value) => {
   if (Array.isArray(value)) return value.length > 0;
@@ -42,105 +52,128 @@ function ProjectModal({ project, onClose }) {
   useEffect(() => {
     if (!project) return undefined;
 
+    const trigger = document.activeElement;
     const handleKeyDown = (event) => {
+      const modal = modalRef.current;
+      const lightbox = modal?.querySelector('.image-lightbox-panel');
       if (event.key === 'Escape') {
-        if (document.querySelector('.image-lightbox')) return;
-        onClose();
+        if (!lightbox) onClose();
+        return;
+      }
+
+      const dialog = lightbox || modal;
+      if (event.key !== 'Tab' || !dialog) return;
+
+      const controls = Array.from(
+        dialog.querySelectorAll('a[href], button:not(:disabled), [tabindex="0"]'),
+      );
+      const first = controls[0];
+      const last = controls.at(-1);
+      const focused = document.activeElement;
+      const leavingDialog = event.shiftKey ? focused === first : focused === last;
+      if (leavingDialog || !dialog.contains(focused)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first)?.focus();
       }
     };
 
     document.body.classList.add('modal-open');
+    const background = [...document.querySelectorAll('.site-header, #main-content, .site-footer')];
+    const previousInert = background.map((element) => element.inert);
+    background.forEach((element) => { element.inert = true; });
     window.addEventListener('keydown', handleKeyDown);
-    window.setTimeout(() => closeButtonRef.current?.focus(), 0);
+    const focusFrame = window.requestAnimationFrame(() => closeButtonRef.current?.focus());
 
     return () => {
+      window.cancelAnimationFrame(focusFrame);
       document.body.classList.remove('modal-open');
+      background.forEach((element, index) => { element.inert = previousInert[index]; });
       window.removeEventListener('keydown', handleKeyDown);
+      if (trigger?.isConnected) trigger.focus({ preventScroll: true });
     };
   }, [project, onClose]);
 
   if (!project) return null;
 
   const screenshots = project.screenshots?.filter((item) => item.src || item.label) || [];
-  const isSecurityProject = project.id === 'security-incident-automation';
-  const isBounceProject = project.id === 'bounce';
-  const isJetEngineProject = project.id === 'jet-engine-health';
-  const isWildfireProject = project.id === 'wildfire-detection';
+  const Details = projectDetails[project.id];
 
   return (
-    <div className="modal-backdrop" role="presentation" onMouseDown={onClose}>
+    <div className="modal-backdrop" data-lenis-prevent role="presentation" onMouseDown={onClose}>
       <section
-        className={`project-modal ${
-          isSecurityProject || isWildfireProject || isBounceProject || isJetEngineProject ? 'project-modal-wide' : ''
-        }`}
+        className={`project-modal ${Details ? 'project-modal-wide' : ''}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby={`${project.id}-modal-title`}
         ref={modalRef}
         onMouseDown={(event) => event.stopPropagation()}
       >
-        <button className="icon-button modal-close" type="button" onClick={onClose} ref={closeButtonRef}>
-          <CloseIcon />
-          <span className="sr-only">Close project details</span>
-        </button>
-
-        <div className="modal-header">
-          <p className="project-status">{project.status}</p>
-          <h3 id={`${project.id}-modal-title`}>{project.title}</h3>
-          <p>{project.subtitle}</p>
+        <div className="modal-toolbar">
+          <span>Project details</span>
+          <button className="icon-button modal-close" type="button" onClick={onClose} ref={closeButtonRef}>
+            <CloseIcon />
+            <span className="sr-only">Close project details</span>
+          </button>
         </div>
 
-        {isSecurityProject ? (
-          <SecurityProjectDetails project={project} />
-        ) : isBounceProject ? (
-          <BounceProjectDetails project={project} />
-        ) : isJetEngineProject ? (
-          <JetEngineProjectDetails project={project} />
-        ) : isWildfireProject ? (
-          <WildfireProjectDetails project={project} />
-        ) : (
-          <div className="modal-body">
-            <TextSection title="Overview">{project.details?.overview || project.description}</TextSection>
-            <TextSection title="Problem">{project.details?.problem}</TextSection>
-            <TextSection title="Solution">{project.details?.solution}</TextSection>
+        <div className="modal-content">
+          <div className="modal-header">
+            <p className="project-status">{project.status}</p>
+            <h3 id={`${project.id}-modal-title`}>{project.title}</h3>
+            {project.subtitle ? <p>{project.subtitle}</p> : null}
+          </div>
 
-            <ListSection title="Technologies" items={project.technologies} />
-            <ListSection title="Key Features" items={project.keyFeatures} />
-            <TextSection title="Challenges">{project.details?.challenges}</TextSection>
-            <TextSection title="What I Learned">{project.details?.learned}</TextSection>
-            <TextSection title="My Role">{project.details?.myRole}</TextSection>
-            <ListSection title="My Contributions" items={project.details?.myContributions} />
-            <TextSection title="Project Description">{project.details?.projectDescription}</TextSection>
+          {Details ? (
+            <Details project={project} />
+          ) : (
+            <div className="modal-body">
+              <TextSection title="Overview">{project.details?.overview || project.description}</TextSection>
+              <TextSection title="Problem">{project.details?.problem}</TextSection>
+              <TextSection title="Solution">{project.details?.solution}</TextSection>
 
-            {screenshots.length ? (
-              <section className="modal-section modal-screenshots">
-                <h4>Screenshots</h4>
-                <div className="screenshot-grid">
-                  {screenshots.map((screenshot) => (
-                    <ProjectImage
-                      key={`${screenshot.alt}-${screenshot.label}`}
-                      src={screenshot.src}
-                      alt={screenshot.alt}
-                      label={screenshot.label}
-                    />
-                  ))}
-                </div>
-              </section>
+              <ListSection title="Technologies" items={project.technologies} />
+              <ListSection title="Key Features" items={project.keyFeatures} />
+              <TextSection title="Challenges">{project.details?.challenges}</TextSection>
+              <TextSection title="What I Learned">{project.details?.learned}</TextSection>
+              <TextSection title="My Role">{project.details?.myRole}</TextSection>
+              <ListSection title="My Contributions" items={project.details?.myContributions} />
+              <TextSection title="Project Description">{project.details?.projectDescription}</TextSection>
+
+              {screenshots.length ? (
+                <section className="modal-section modal-screenshots">
+                  <h4>Screenshots</h4>
+                  <div className="screenshot-grid">
+                    {screenshots.map((screenshot) => (
+                      <ProjectImage
+                        key={`${screenshot.alt}-${screenshot.label}`}
+                        src={screenshot.src}
+                        alt={screenshot.alt}
+                        label={screenshot.label}
+                      />
+                    ))}
+                  </div>
+                </section>
+              ) : null}
+            </div>
+          )}
+
+          <div className="modal-actions">
+            {project.githubUrl ? (
+              <a className="button button-secondary" href={project.githubUrl} target="_blank" rel="noreferrer">
+                <GitHubIcon />
+                GitHub
+              </a>
+            ) : null}
+            {project.liveDemoUrl ? (
+              <ProjectExternalLink href={project.liveDemoUrl} label="View Project" primary />
+            ) : null}
+            {project.externalLink ? (
+              <ProjectExternalLink {...project.externalLink} primary={!project.liveDemoUrl} />
+            ) : null}
+            {project.videoUrl ? (
+              <ProjectExternalLink href={project.videoUrl} label="Watch demo" />
             ) : null}
           </div>
-        )}
-
-        <div className="modal-actions">
-          <a className="button button-secondary" href={project.githubUrl} target="_blank" rel="noreferrer">
-            <GitHubIcon />
-            GitHub
-          </a>
-          {project.liveDemoUrl ? (
-            <a className="button button-primary" href={project.liveDemoUrl} target="_blank" rel="noreferrer">
-              <ExternalIcon />
-              View Project
-            </a>
-          ) : null}
         </div>
       </section>
     </div>

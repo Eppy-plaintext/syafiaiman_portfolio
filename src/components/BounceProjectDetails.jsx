@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import ImageLightbox from './ImageLightbox.jsx';
+import { imagePreviews } from '../data/imagePreviews.js';
 
 function BounceFlow({ steps }) {
   return (
@@ -23,7 +24,7 @@ function BounceScreenshotSection({ title, image, description, children, large = 
       <h4>{title}</h4>
       <figure className={`bounce-screenshot-card ${large ? 'large' : ''}`}>
         <button className="bounce-screenshot-button" type="button" onClick={() => onOpen(image)}>
-          <img src={image.src} alt={image.alt} loading="lazy" />
+          <img src={image.src} {...imagePreviews[image.src]} alt={image.alt} loading="lazy" decoding="async" />
         </button>
         <figcaption>
           <strong>{image.caption}</strong>

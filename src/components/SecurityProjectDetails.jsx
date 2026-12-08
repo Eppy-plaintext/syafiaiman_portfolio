@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { GitHubIcon } from './Icons.jsx';
 import ImageLightbox from './ImageLightbox.jsx';
+import { imagePreviews } from '../data/imagePreviews.js';
 
 function ConceptTag({ children }) {
   return <span className="security-concept-tag">{children}</span>;
@@ -31,7 +32,7 @@ function SecurityFigure({ title, image, description, concept, children, prominen
       </div>
       <figure className={`security-screenshot-card ${prominent ? 'large' : ''}`}>
         <button className="security-screenshot-button" type="button" onClick={() => onOpen(image)}>
-          <img src={image.src} alt={image.alt} loading="lazy" />
+          <img src={image.src} {...imagePreviews[image.src]} alt={image.alt} loading="lazy" decoding="async" />
         </button>
         <figcaption>
           <strong>{image.caption}</strong>
@@ -200,7 +201,7 @@ function SecurityProjectDetails({ project }) {
               type="button"
               onClick={() => setEnlargedImage(images.attackCorrelation)}
             >
-              <img src={images.attackCorrelation.src} alt={images.attackCorrelation.alt} loading="lazy" />
+              <img src={images.attackCorrelation.src} {...imagePreviews[images.attackCorrelation.src]} alt={images.attackCorrelation.alt} loading="lazy" decoding="async" />
             </button>
             <figcaption>
               <strong>{images.attackCorrelation.caption}</strong>

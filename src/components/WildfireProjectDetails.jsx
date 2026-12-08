@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import ImageLightbox from './ImageLightbox.jsx';
+import { imagePreviews } from '../data/imagePreviews.js';
 
 function DatasetExamples({ images }) {
   return (
@@ -40,7 +41,7 @@ function TechnicalFigure({ image, children, onOpen }) {
   return (
     <figure className="wildfire-graph-card">
       <button className="wildfire-graph-button" type="button" onClick={() => onOpen(image)}>
-        <img src={image.src} alt={image.alt} loading="lazy" />
+        <img src={image.src} {...imagePreviews[image.src]} alt={image.alt} loading="lazy" decoding="async" />
       </button>
       <figcaption>
         <strong>{image.caption}</strong>

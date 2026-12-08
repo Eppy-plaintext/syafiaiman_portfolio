@@ -1,11 +1,16 @@
-function ProjectImage({ src, alt, label, featured = false, placeholderWorkflow = [], imageFit = 'cover' }) {
+function ProjectImage({ src, srcSet, sizes, alt, label, width, height, featured = false, placeholderWorkflow = [], imageFit = 'cover' }) {
   if (src) {
     return (
       <img
         className={`project-image ${featured ? 'featured' : ''} fit-${imageFit}`}
         src={src}
+        srcSet={srcSet}
+        sizes={sizes}
         alt={alt}
+        width={width}
+        height={height}
         loading="lazy"
+        decoding="async"
       />
     );
   }

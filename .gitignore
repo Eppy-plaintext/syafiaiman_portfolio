@@ -1,6 +1,7 @@
 node_modules
 dist
 .validation
+.taste-skill
 .DS_Store
 .env
 .env.local

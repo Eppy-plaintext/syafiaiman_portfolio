@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import ImageLightbox from './ImageLightbox.jsx';
+import { imagePreviews } from '../data/imagePreviews.js';
 
 function AnalysisFlow({ steps }) {
   return (
@@ -23,7 +24,7 @@ function TechnicalFigure({ title, image, description, children, prominent = fals
       <h4>{title}</h4>
       <figure className={`jet-graph-card ${prominent ? 'large' : ''}`}>
         <button className="jet-graph-button" type="button" onClick={() => onOpen(image)}>
-          <img src={image.src} alt={image.alt} loading="lazy" />
+          <img src={image.src} {...imagePreviews[image.src]} alt={image.alt} loading="lazy" decoding="async" />
         </button>
         <figcaption>
           <strong>{image.caption}</strong>

@@ -19,7 +19,7 @@ function ResumeButton({ className = '', compact = false }) {
   }
 
   return (
-    <a className={`button button-primary ${className}`} href={profile.resume.path} download>
+    <a className={`button button-secondary ${className}`} href={profile.resume.path} download>
       <FileIcon />
       {label}
     </a>

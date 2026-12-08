@@ -5,7 +5,7 @@ function Experience() {
   return (
     <section className="section" id="experience">
       <div className="section-inner">
-        <SectionHeading eyebrow="Experience" title="Work experience">
+        <SectionHeading number="05" eyebrow="Experience" title="Work experience">
           Early work experience that reflects communication, responsibility, and teamwork.
         </SectionHeading>
         <div className="experience-list">

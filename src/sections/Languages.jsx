@@ -5,7 +5,7 @@ function Languages() {
   return (
     <section className="section languages-section" id="languages">
       <div className="section-inner">
-        <SectionHeading eyebrow="Languages" title="Languages" />
+        <SectionHeading number="06" eyebrow="Languages" title="Languages" />
         <div className="language-grid">
           {languages.map((item) => (
             <article className="language-card" key={item.language}>

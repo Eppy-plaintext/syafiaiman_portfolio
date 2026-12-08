@@ -6,8 +6,8 @@ function Skills() {
   return (
     <section className="section" id="skills">
       <div className="section-inner">
-        <SectionHeading eyebrow="Skills" title="Tools and topics I am working with">
-          No percentage bars, just the technologies and areas I am actively learning and using.
+        <SectionHeading number="04" eyebrow="Skills" title="Technical toolkit">
+          Languages, frameworks, and security tools I am learning and using in coursework and projects.
         </SectionHeading>
         <div className="skills-grid">
           {skillGroups.map((group) => (

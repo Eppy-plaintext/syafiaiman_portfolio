@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Navbar from './components/Navbar.jsx';
 import ProjectModal from './components/ProjectModal.jsx';
 import About from './sections/About.jsx';
@@ -25,11 +25,45 @@ const getStoredTheme = () => {
 function App() {
   const [theme, setTheme] = useState(getStoredTheme);
   const [selectedProject, setSelectedProject] = useState(null);
+  const mainRef = useRef(null);
+  const closeProject = useCallback(() => setSelectedProject(null), []);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     window.localStorage.setItem('theme', theme);
   }, [theme]);
+
+  useEffect(() => {
+    const main = mainRef.current;
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: no-preference)');
+    let stopMotion;
+    let disposed = false;
+
+    const loadMotion = async () => {
+      if (!motionPreference.matches) {
+        stopMotion?.();
+        stopMotion = undefined;
+        return;
+      }
+
+      try {
+        const { enablePortfolioMotion } = await import('./portfolioMotion.js');
+        if (!disposed && motionPreference.matches && !stopMotion) {
+          stopMotion = enablePortfolioMotion(main);
+        }
+      } catch (error) {
+        console.warn('Portfolio motion could not be loaded.', error);
+      }
+    };
+
+    loadMotion();
+    motionPreference.addEventListener('change', loadMotion);
+    return () => {
+      disposed = true;
+      motionPreference.removeEventListener('change', loadMotion);
+      stopMotion?.();
+    };
+  }, []);
 
   const toggleTheme = () => {
     setTheme((currentTheme) => (currentTheme === 'dark' ? 'light' : 'dark'));
@@ -38,12 +72,12 @@ function App() {
   return (
     <>
       <Navbar theme={theme} onToggleTheme={toggleTheme} />
-      <main id="main-content">
+      <main id="main-content" ref={mainRef} tabIndex={-1}>
         <Hero />
         <About />
-        <Skills />
-        <Projects onSelectProject={setSelectedProject} />
         <Education />
+        <Projects onSelectProject={setSelectedProject} />
+        <Skills />
         <Experience />
         <Languages />
         <Contact />
@@ -63,10 +97,10 @@ function App() {
           ) : (
             <span>LinkedIn placeholder</span>
           )}
-          <span>Built with React</span>
+          <span>{profile.location}</span>
         </div>
       </footer>
-      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+      <ProjectModal project={selectedProject} onClose={closeProject} />
     </>
   );
 }

@@ -1,5 +1,6 @@
 import SectionHeading from '../components/SectionHeading.jsx';
 import { profile } from '../data/profile.js';
+import { profilePreview } from '../data/imagePreviews.js';
 
 const isPlaceholder = (value) => !value || value.startsWith('YOUR_');
 
@@ -8,7 +9,7 @@ function About() {
     <section className="section about-section" id="about">
       <div className="section-inner two-column">
         <div>
-          <SectionHeading eyebrow="About" title="Student developer focused on practical learning">
+          <SectionHeading number="01" eyebrow="About" title="Learning through practical projects">
             I am building technical depth through university coursework, side projects, and hands-on
             practice.
           </SectionHeading>
@@ -29,13 +30,13 @@ function About() {
           </div>
         </div>
 
-        <aside className="profile-card" aria-label="Profile summary">
+        <aside className="profile-card" aria-label="Profile summary" data-spotlight>
           {isPlaceholder(profile.profileImage) ? (
             <div className="photo-placeholder" role="img" aria-label="Professional photo placeholder">
               <span>Professional photo placeholder</span>
             </div>
           ) : (
-            <img src={profile.profileImage} alt="Syafi Aiman" loading="lazy" />
+            <img src={profile.profileImage} {...profilePreview} alt="Syafi Aiman" width="3060" height="4149" loading="lazy" decoding="async" />
           )}
           <div>
             <h3>{profile.name}</h3>

@@ -6,13 +6,13 @@ function Projects({ onSelectProject }) {
   return (
     <section className="section projects-section" id="projects">
       <div className="section-inner">
-        <SectionHeading eyebrow="Projects" title="Selected technical projects">
+        <SectionHeading number="03" eyebrow="Projects" title="Selected technical projects">
           Projects where I apply concepts from cybersecurity, software development, and artificial
           intelligence to practical problems.
         </SectionHeading>
         <div className="projects-grid">
-          {projects.map((project) => (
-            <ProjectCard project={project} key={project.id} onSelectProject={onSelectProject} />
+          {projects.map((project, index) => (
+            <ProjectCard project={project} number={index + 1} key={project.id} onSelectProject={onSelectProject} />
           ))}
         </div>
       </div>

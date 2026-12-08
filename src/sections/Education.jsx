@@ -5,7 +5,7 @@ function Education() {
   return (
     <section className="section compact-section" id="education">
       <div className="section-inner">
-        <SectionHeading eyebrow="Education" title={education.school}>
+        <SectionHeading number="02" eyebrow="Education" title={education.school}>
           {education.location}
         </SectionHeading>
         <article className="education-card">

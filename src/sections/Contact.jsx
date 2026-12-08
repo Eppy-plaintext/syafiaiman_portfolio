@@ -11,12 +11,11 @@ function Contact() {
     <section className="section contact-section" id="contact">
       <div className="section-inner contact-card">
         <div>
-          <p className="eyebrow">Contact</p>
-          <h2>Let's Connect</h2>
+          <p className="eyebrow"><span className="section-index" aria-hidden="true">07</span>Contact</p>
+          <h2>Interested? Let’s talk.</h2>
           <p>
-            I'm currently interested in internship opportunities in cybersecurity, software
-            engineering, artificial intelligence, machine learning, IT, and related technology
-            fields.
+            If my work caught your eye or you have an internship in mind, I’d love to hear from
+            you. I’m open to opportunities in cybersecurity, software engineering, AI/ML, and IT.
           </p>
         </div>
 

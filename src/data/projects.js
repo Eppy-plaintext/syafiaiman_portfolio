@@ -2,7 +2,11 @@ import bounceAiGenerationImage from '../assets/projects/bounce/bounce-ai-generat
 import bounceHomeImage from '../assets/projects/bounce/bounce-home.png';
 import bounceItineraryImage from '../assets/projects/bounce/bounce-itinerary.png';
 import bouncePlannerImage from '../assets/projects/bounce/bounce-planner.png';
-import cindysenseCoverImage from '../assets/projects/cindysense/cindysense-cover.jpg';
+import cindysenseArchitectureImage from '../assets/projects/cindysense/cindysense-architecture.webp';
+import cindysenseCoverImage from '../assets/projects/cindysense/cindysense-cover.png';
+import cindysenseCoachingImage from '../assets/projects/cindysense/cindysense-coaching.webp';
+import cindysenseLiveImage from '../assets/projects/cindysense/cindysense-live.webp';
+import cindysensePerformanceImage from '../assets/projects/cindysense/cindysense-performance.webp';
 import jetCleanVsNoisyImage from '../assets/projects/jet-engine/clean-vs-noisy-prediction.png';
 import jetHealthIndexImage from '../assets/projects/jet-engine/health-index-prediction.png';
 import jetSensorCorrelationImage from '../assets/projects/jet-engine/sensor-correlation-heatmap.png';
@@ -18,16 +22,100 @@ import residualErrorImage from '../assets/projects/wildfire/residual-error.png';
 import trainingValidationLossImage from '../assets/projects/wildfire/training-validation-loss.png';
 import wildfireSampleImage from '../assets/projects/wildfire/wildfire-sample.png';
 
+// Display projects in portfolio order.
 export const projects = [
   {
+    id: 'cindysense',
+    cardTitle: 'CindySense',
+    cardSubtitle: 'IoT workout monitoring & personal training',
+    cardSummary:
+      'Webcam rep tracking, a live React dashboard, and oneM2M workout data connected through FastAPI and TinyIoT.',
+    cardImage: {
+      src: cindysenseCoverImage,
+      alt: 'CindySense cover with a pull-up bar, kettlebell, jump rope and the Cindy Sense title',
+      width: 900,
+      height: 675,
+    },
+    title: 'CindySense – IoT Workout Monitoring and Personal Training System',
+    status: 'oneM2M IoT Hackathon',
+    description:
+      'CindySense is a webcam-based workout tracking system for the 20-minute Cindy workout: 5 pull-ups, 10 push-ups, and 15 squats per round. It uses OpenCV and MediaPipe to detect repetitions, with a FastAPI backend and dashboard for live workout monitoring. The system integrates with TinyIoT using oneM2M over HTTP, with resources for workout data, access controls, resource discovery, and subscription notifications. CindyPT uses workout summaries to support training plans and recommendations.',
+    detailsActionLabel: 'View Project',
+    technologies: ['Python', 'OpenCV', 'MediaPipe', 'FastAPI', 'React', 'TinyIoT', 'oneM2M', 'HTTP'],
+    technologyLimit: 8,
+    screenshot: cindysenseCoverImage,
+    screenshotAlt: 'CindySense workout cover with a pull-up bar, kettlebell, and jump rope',
+    screenshotFit: 'cover',
+    githubUrl: 'https://github.com/Eppy-plaintext/CindySense',
+    videoUrl: 'https://youtu.be/pHXQ2qBXmls?si=lAehGolIz6CqBbQP',
+    externalLink: {
+      href: 'https://www.hackster.io/Eppy-plaintext/cindysense-2026-onem2m-international-hackathon-693519',
+      label: 'Read the Hackster project',
+    },
+    screenshots: [
+      {
+        src: cindysenseLiveImage,
+        width: 2048,
+        height: 1047,
+        alt: 'Live workout dashboard showing the 20-minute countdown, the current round, and per-exercise rep counts',
+        caption: 'Live workout timer and round tracker',
+      },
+      {
+        src: cindysensePerformanceImage,
+        width: 2048,
+        height: 918,
+        alt: 'Voice coach controls and detected rep pace for pull-ups, push-ups, and squats, with tracking-quality indicators',
+        caption: 'Voice coaching and rep pace',
+      },
+      {
+        src: cindysenseCoachingImage,
+        width: 2048,
+        height: 1146,
+        alt: 'CindyPT goal editor, selected workout totals, and rule-based training and recovery recommendations',
+        caption: 'CindyPT goals and recommendations',
+      },
+    ],
+    details: {
+      overview:
+        'My three-person hackathon team built CindySense so athletes can focus on the workout while a webcam counts their reps. The goal is to complete as many rounds as possible in 20 minutes, with 5 pull-ups, 10 push-ups, and 15 squats in each round. The React dashboard shows live progress, and CindyPT helps plan future sessions using completed workouts.',
+      architecture: {
+        src: cindysenseArchitectureImage,
+        width: 740,
+        height: 379,
+        alt: 'CindySense architecture showing local pose detection, oneM2M events in TinyIoT, FastAPI, and the React dashboard and CindyPT',
+        caption: 'CindySense high-level system architecture',
+      },
+      backendSections: [
+        {
+          title: 'Live tracking and the FastAPI backend',
+          description:
+            'OpenCV captures webcam frames, and MediaPipe tracks pose landmarks locally. Exercise-specific rules count reps and send workout events to TinyIoT over HTTP using oneM2M. FastAPI handles subscription notifications and serves rep counts, completed rounds, and session timing to the React dashboard.',
+        },
+        {
+          title: 'Workout history and CindyPT',
+          description:
+            'TinyIoT stores rep events, session summaries, goals, and training plans in oneM2M resources. Resource discovery locates workout containers, and access-control policies regulate who can read or write them. FastAPI retrieves completed sessions for workout history. CindyPT combines a saved summary with the user’s goal to generate rule-based training and recovery recommendations.',
+        },
+      ],
+      prototypes:
+        'The diagram also shows three hackathon prototypes: federated learning, multi-access edge computing (MEC), and AI agent workflows using the Model Context Protocol (MCP). The live workout and coaching flow runs independently of these extensions.',
+    },
+  },
+  {
     id: 'security-incident-automation',
+    cardSummary:
+      'KQL detections become correlated, duplicate-protected ServiceNow incidents through a Python automation workflow.',
+    cardImage: {
+      src: securityKqlDetectionImage,
+      alt: 'KQL failed-login detection query and results in Azure Data Explorer',
+      width: 1222,
+      height: 676,
+    },
     title: 'Security Incident Automation',
     subtitle: 'Automated Detection, Correlation & Incident Response Workflow',
     description:
       'Security Incident Automation is a defensive cybersecurity project that automates security detection and incident-handling workflows using Azure Data Explorer, KQL, Python, and ServiceNow. It applies concepts related to my Computer and Information Security studies through practical security automation.',
-    status: 'Featured Project',
-    badge: 'Featured \u2022 Cybersecurity',
-    priority: 'featured',
+    status: 'Cybersecurity Project',
     detailsActionLabel: 'View Project',
     technologies: [
       'Python',
@@ -221,24 +309,15 @@ export const projects = [
     },
   },
   {
-    id: 'cindysense',
-    title: 'CindySense – IoT Workout Monitoring and Personal Training System',
-    status: 'oneM2M IoT Hackathon',
-    description:
-      'CindySense is a webcam-based workout tracking system for the 20-minute Cindy workout: 5 pull-ups, 10 push-ups, and 15 squats per round. It uses OpenCV and MediaPipe to detect repetitions, with a FastAPI backend and dashboard for live workout monitoring. The system integrates with TinyIoT using oneM2M over HTTP, with resources for workout data, access controls, resource discovery, and subscription notifications. CindyPT uses workout summaries to support training plans and recommendations.',
-    technologies: ['Python', 'OpenCV', 'MediaPipe', 'FastAPI', 'React', 'TinyIoT', 'oneM2M', 'HTTP'],
-    technologyLimit: 8,
-    screenshot: cindysenseCoverImage,
-    screenshotAlt: 'CindySense logo beside an illustration of a pull-up',
-    screenshotFit: 'contain',
-    externalLink: {
-      href: 'https://www.hackster.io/Eppy-plaintext/cindysense-2026-onem2m-international-hackathon-693519',
-      label: 'Read the Hackster project',
-    },
-    showDetails: false,
-  },
-  {
     id: 'bounce',
+    cardSummary:
+      'A full-stack trip planner with Gemini-generated itineraries, Google OAuth, PostgreSQL storage, and PDF export.',
+    cardImage: {
+      src: bounceHomeImage,
+      alt: 'Bounce trip-planning homepage with a Tokyo street background and Plan Trip form',
+      width: 1881,
+      height: 852,
+    },
     title: 'Bounce',
     subtitle: 'AI-Powered Travel Itinerary Generator',
     description:
@@ -433,6 +512,16 @@ export const projects = [
   },
   {
     id: 'wildfire-detection',
+    cardTitle: 'Wildfire detection',
+    cardSubtitle: 'CNN classification & burned-area prediction',
+    cardSummary:
+      'CNN wildfire image classification and burned-area regression, with confusion-matrix evaluation and prediction plots.',
+    cardImage: {
+      src: confusionMatrixImage,
+      alt: 'Wildfire classification confusion matrix showing evaluation results',
+      width: 718,
+      height: 618,
+    },
     title: 'Wildfire Detection & Burned Area Prediction',
     subtitle: 'Machine Learning • CNN • Python',
     description:
@@ -568,6 +657,16 @@ export const projects = [
   },
   {
     id: 'jet-engine-health',
+    cardTitle: 'Jet engine health',
+    cardSubtitle: 'Sensor analysis & predictive monitoring',
+    cardSummary:
+      'A university group project analyzing sensor trends, modelling engine health, and comparing predictions with clean and noisy data.',
+    cardImage: {
+      src: jetHealthIndexImage,
+      alt: 'Jet engine health index with polynomial prediction, alert threshold and alert zone',
+      width: 992,
+      height: 505,
+    },
     title: 'Jet Engine Health Monitoring',
     subtitle: 'Sensor Analysis & Predictive Health Monitoring',
     description:
